@@ -62,6 +62,8 @@ nav .brand,.tabs a{white-space:nowrap}
 </div>
 </div></nav>
 
+
+
 <main id="home">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -78,12 +80,12 @@ nav .brand,.tabs a{white-space:nowrap}
 .nums b{display:block;font-family:Archivo,sans-serif;font-stretch:108%;font-size:clamp(24px,3vw,34px);font-weight:600;color:var(--acc);line-height:1.15}
 .nums span{font-size:14.5px;color:var(--ink);line-height:1.4;display:block;margin-top:4px}
 .nums i{font-style:normal;font-size:13.5px;color:var(--soft);display:block;margin-top:4px}
-.nums div:last-child:nth-of-type(odd){grid-column:1/-1}
+.nums div:last-child:nth-of-type(odd){grid-column:1/-1}@media(max-width:600px){.nums{grid-template-columns:minmax(0,1fr)}.nums div{display:grid;grid-template-columns:4.2em minmax(0,1fr);column-gap:12px;align-items:start;padding:9px 14px}.nums b{grid-row:1/span 2;font-size:21px;line-height:1.15}.nums span{margin-top:1px;font-size:14px;line-height:1.35}.nums i{font-size:12.5px;line-height:1.35;margin-top:2px}.nums h3{padding:12px 14px 2px}}
 .nums h3{grid-column:1/-1;background:var(--card);padding:16px 18px 4px;font-size:17px;font-family:Archivo,sans-serif;font-weight:600;color:var(--soft)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .hero{grid-template-columns:minmax(0,1fr)}.hero>div>p:not(.pronouns):not(.role){max-width:62ch}
 .numsrow{margin-top:clamp(24px,3vw,36px)}
-@media(min-width:1000px){.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.nums div{grid-column:span 2}.nums div:nth-of-type(n+7){grid-column:span 3}.nums div:last-child:nth-of-type(odd){grid-column:span 3}}
+@media(min-width:1000px){.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.nums div{grid-column:span 2}}
 </style>
 <header class="band" id="about"><div class="wrap hero">
 <div>
@@ -97,11 +99,9 @@ nav .brand,.tabs a{white-space:nowrap}
 <div class="nums" aria-label="My work in numbers">
 <h3>My work in numbers</h3>
 <div><b>$8.5M</b><span>operations run for a portfolio of four programs</span><i>American Bar Association (ABA) Center for Human Rights</i></div>
-<div><b>$1.2M to $6.5M</b><span>two State Department programs, grown by leading the yearly renewals</span><i>ABA Center for Human Rights</i></div>
-<div><b>20+</b><span>partners in six countries</span><i>ABA Center for Human Rights</i></div>
-<div><b>250+</b><span>human rights, land, and environmental defenders supported through our legal defense partners</span><i>ABA Center for Human Rights</i></div>
+<div><b>250+</b><span>human rights, land, and environmental defenders supported through partners in six countries</span><i>ABA Center for Human Rights</i></div>
 <div><b>10+</b><span>standard operating procedures written</span><i>University of Southern California (USC)</i></div>
-<div><b>200+</b><span>social entrepreneurs trained in a co-designed course, from 2,000+ applications</span><i>World Bank</i></div>
+<div><b>200+</b><span>social entrepreneurs trained in a co-designed course, from 2,000+ applicants</span><i>World Bank</i></div>
 <div><b>16</b><span>neighborhoods at the public launch of La Paz’s citizen feedback mechanism</span><i>World Bank, Bolivia</i></div>
 <div><b>3</b><span>languages: English, Spanish, and Portuguese</span></div>
 </div>
@@ -187,7 +187,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <div class="changed" aria-label="Funding for the two programs">
 <p class="lbl">Funding for the two programs</p>
 <div class="bars">
-<div class="brow"><span class="bv"><b>$1.2M</b></span><span class="bt"><i>When I joined, December 2022</i><span class="track"><span class="fill before" style="width:18.5%"></span></span></span></div>
+<div class="brow"><span class="bv"><b>$1.2M</b></span><span class="bt"><i>When I joined</i><span class="track"><span class="fill before" style="width:18.5%"></span></span></span></div>
 <div class="brow"><span class="bv"><b>$6.5M</b></span><span class="bt"><i>After the yearly renewals I led</i><span class="track"><span class="fill after" style="width:100%"></span></span></span></div>
 <p class="bcap">Each renewal depended on meeting the quarterly program goals, and each one added partners.</p>
 </div>
@@ -220,7 +220,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <div class="brow"><span class="bv"><b>2,000+</b></span><span class="bt"><i>applicants</i><span class="track"><span class="fill before part" style="width:100%"><span class="fill after" style="width:10%"></span><em>200+ selected</em></span></span></span></div>
 <p class="bcap">200+ selected and trained, from 2,000+ applicants in 70+ countries.</p>
 </div>
-<div class="minis m3"><div><b>25 of 28</b><span>Fall 2015 survey respondents would recommend it</span></div><div><b>74</b><span>organizations in a cohort adapted for Asia-Pacific</span></div><div><b>100+</b><span>founding members of a community of practice on social enterprise</span></div></div>
+<div class="minis m3"><div><b>25 of 28</b><span>survey respondents would recommend it</span></div><div><b>74</b><span>organizations in a cohort adapted for Asia-Pacific</span></div><div><b>100+</b><span>founding members of a community of practice on social enterprise</span></div></div>
 </div>
 <a class="r" href="#case-course">Read case study</a>
 </article>
@@ -233,7 +233,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <div class="bars">
 <div class="brow"><span class="bv"><b>1</b></span><span class="bt"><i>neighborhood, first test</i><span class="track"><span class="fill before" style="width:6.25%"></span></span></span></div>
 <div class="brow"><span class="bv"><b>6</b></span><span class="bt"><i>neighborhoods, second test</i><span class="track"><span class="fill before" style="width:37.5%"></span></span></span></div>
-<div class="brow"><span class="bv"><b>16</b></span><span class="bt"><i>neighborhoods, public launch, October 2016</i><span class="track"><span class="fill after" style="width:100%"></span></span></span></div>
+<div class="brow"><span class="bv"><b>16</b></span><span class="bt"><i>neighborhoods, public launch</i><span class="track"><span class="fill after" style="width:100%"></span></span></span></div>
 <p class="bcap">Built with residents and the city’s Barrios de Verdad team, which ran both tests and the launch.</p>
 </div>
 <div class="minis"><div><b>12,500</b><span>families the mechanism was designed for, including 10,300 children</span></div><div><b>12</b><span>learning-by-doing sessions with the Municipality’s team</span></div></div>
@@ -284,7 +284,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 .case .fill{display:block;height:100%;border-radius:6px}
 .case .fill.before{background:light-dark(#c9b8a2,#6b5c50)}
 .case .fill.after{background:var(--acc)}
-.case .bcap{font-size:14px;color:var(--soft);margin:2px 0 0!important}.changed .lbl{color:var(--ink);font-size:14.5px;margin:0 0 10px}.brow{align-items:end}.bt{display:grid;gap:4px;min-width:0}.bt i{font-style:normal;font-size:13.5px;color:var(--soft);line-height:1.35}.track.docs{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;height:auto;min-height:22px}.track.docs.none{border:1px dashed var(--line);border-radius:6px;height:22px}.doc{width:15px;height:19px}.doc path{fill:var(--acc)}.doc .ln{fill:none;stroke:var(--card);stroke-width:1.4}.track.docs .plus{font-family:Archivo,sans-serif;font-weight:600;color:var(--acc);font-size:17px;line-height:19px}.fill.part{position:relative;overflow:hidden}.fill.part>.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px}.fill.part em{position:absolute;left:calc(10% + 8px);top:0;line-height:22px;font-style:normal;font-size:12.5px;color:var(--ink);white-space:nowrap}@media(max-width:600px){.doc{width:11px;height:14px}.track.docs{gap:2px}.track.docs .plus{font-size:14px;line-height:14px}}
+.case .bcap{font-size:14px;color:var(--soft);margin:2px 0 0!important}#case-aba .bcap,#case-usc .bcap,#case-bolivia .bcap{display:none}.changed .lbl{color:var(--ink);font-size:14.5px;margin:0 0 10px}.brow{align-items:end}.bt{display:grid;gap:4px;min-width:0}.bt i{font-style:normal;font-size:13.5px;color:var(--soft);line-height:1.35}.track.docs{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;height:auto;min-height:22px}.track.docs.none{border:1px dashed var(--line);border-radius:6px;height:22px}.doc{width:15px;height:19px}.doc path{fill:var(--acc)}.doc .ln{fill:none;stroke:var(--card);stroke-width:1.4}.track.docs .plus{font-family:Archivo,sans-serif;font-weight:600;color:var(--acc);font-size:17px;line-height:19px}.fill.part{position:relative;overflow:hidden}.fill.part>.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px}.fill.part em{position:absolute;left:calc(10% + 8px);top:0;line-height:22px;font-style:normal;font-size:12.5px;color:var(--ink);white-space:nowrap}@media(max-width:600px){.doc{width:11px;height:14px}.track.docs{gap:2px}.track.docs .plus{font-size:14px;line-height:14px}}
 .case .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .case .minis b{display:block;font-family:Archivo,sans-serif;font-stretch:108%;font-size:clamp(22px,2.4vw,28px);color:var(--acc);line-height:1.1}
 .case .minis span{font-size:14.5px}
@@ -414,7 +414,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <div class="changed" aria-label="Funding for the two programs">
 <p class="lbl">Funding for the two programs</p>
 <div class="bars">
-<div class="brow"><span class="bv"><b>$1.2M</b></span><span class="bt"><i>When I joined, December 2022</i><span class="track"><span class="fill before" style="width:18.5%"></span></span></span></div>
+<div class="brow"><span class="bv"><b>$1.2M</b></span><span class="bt"><i>When I joined</i><span class="track"><span class="fill before" style="width:18.5%"></span></span></span></div>
 <div class="brow"><span class="bv"><b>$6.5M</b></span><span class="bt"><i>After the yearly renewals I led</i><span class="track"><span class="fill after" style="width:100%"></span></span></span></div>
 <p class="bcap">Each renewal depended on meeting the quarterly program goals, and each one added partners.</p>
 </div>
@@ -495,7 +495,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <div class="brow"><span class="bv"><b>2,000+</b></span><span class="bt"><i>applicants</i><span class="track"><span class="fill before part" style="width:100%"><span class="fill after" style="width:10%"></span><em>200+ selected</em></span></span></span></div>
 <p class="bcap">200+ selected and trained, from 2,000+ applicants in 70+ countries.</p>
 </div>
-<div class="minis m3"><div><b>25 of 28</b><span>Fall 2015 survey respondents would recommend it</span></div><div><b>74</b><span>organizations in a cohort adapted for Asia-Pacific</span></div><div><b>100+</b><span>founding members of a community of practice on social enterprise</span></div></div>
+<div class="minis m3"><div><b>25 of 28</b><span>survey respondents would recommend it</span></div><div><b>74</b><span>organizations in a cohort adapted for Asia-Pacific</span></div><div><b>100+</b><span>founding members of a community of practice on social enterprise</span></div></div>
 </div>
 <details><summary>Read case study</summary>
 <p class="meta">World Bank Group, Leadership, Learning, and Innovation · Project Coordinator and Advisor · September 2014 to March 2017</p>
@@ -531,7 +531,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <div class="bars">
 <div class="brow"><span class="bv"><b>1</b></span><span class="bt"><i>neighborhood, first test</i><span class="track"><span class="fill before" style="width:6.25%"></span></span></span></div>
 <div class="brow"><span class="bv"><b>6</b></span><span class="bt"><i>neighborhoods, second test</i><span class="track"><span class="fill before" style="width:37.5%"></span></span></span></div>
-<div class="brow"><span class="bv"><b>16</b></span><span class="bt"><i>neighborhoods, public launch, October 2016</i><span class="track"><span class="fill after" style="width:100%"></span></span></span></div>
+<div class="brow"><span class="bv"><b>16</b></span><span class="bt"><i>neighborhoods, public launch</i><span class="track"><span class="fill after" style="width:100%"></span></span></span></div>
 <p class="bcap">Built with residents and the city’s Barrios de Verdad team, which ran both tests and the launch.</p>
 </div>
 <div class="minis"><div><b>12,500</b><span>families the mechanism was designed for, including 10,300 children</span></div><div><b>12</b><span>learning-by-doing sessions with the Municipality’s team</span></div></div>
