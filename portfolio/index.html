@@ -33,7 +33,7 @@ a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--maroon)}a:focu
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);position:relative}
+nav{padding:0 max(5vw,16px)}nav .wrap{display:flex;align-items:center;gap:20px;padding:8px 0;position:relative}
 nav .brand{font-family:Archivo,sans-serif;font-stretch:108%;font-size:19px;font-weight:700;margin-right:auto;color:var(--ink);text-decoration:none}
 nav .brand:hover{color:var(--link)}
 .tabs{display:flex;align-items:center;gap:22px;margin-left:auto}
@@ -48,15 +48,16 @@ nav .brand:hover{color:var(--link)}
 .drop a:hover,.drop a:focus-visible{background:var(--acc2);outline:none}
 @media(max-width:600px){nav .brand{font-size:17px}.tabs{gap:14px}.tabs a{font-size:15px}.drop{left:16px;right:16px;min-width:0}}
 .m-out{display:none}
-@media(max-width:860px){nav .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:0 10px;padding:6px max(5vw,16px) 2px}nav .brand{grid-column:1/4;grid-row:1;margin:0}.tabs{display:contents}.menu{grid-column:4;grid-row:1;justify-self:end}.tabs a{grid-row:2;padding:9px 0 10px}.tabs a:last-of-type{justify-self:end}}
+@media(max-width:860px){nav .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:0 10px;padding:6px 0 2px}nav .brand{grid-column:1/4;grid-row:1;margin:0}.tabs{display:contents}.menu{grid-column:4;grid-row:1;justify-self:end}.tabs a{grid-row:2;padding:9px 0 10px}.tabs a:last-of-type{justify-self:end}}
 @media(max-width:420px){nav .brand{font-size:16px}.tabs a{font-size:14px}}
 @media(max-width:340px){nav .brand{font-size:15px}.tabs a{font-size:13px}}
+nav .tabs{background:none;border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}nav .tabs a{padding:7px 14px;border-radius:999px;color:var(--ink);line-height:1.2;font-weight:500}nav .tabs a:hover{background:color-mix(in srgb,var(--card) 50%,transparent);color:var(--ink)}nav .tabs a.on,nav .tabs a.on:hover{background:light-dark(var(--card),#4a413b);color:var(--ink);box-shadow:0 0 0 1px var(--line)}@media(max-width:860px){nav .wrap .tabs{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,auto);justify-content:space-between;margin:6px 0 8px}nav .wrap .tabs a{grid-row:auto;padding:8px 10px;text-align:center;justify-self:stretch}}@media(min-width:700px) and (max-width:860px){nav .wrap{grid-template-columns:auto auto;justify-content:space-between;padding:8px 0}nav .wrap .brand{grid-column:1;grid-row:1}nav .wrap .tabs{grid-column:2;grid-row:1;justify-self:end;margin:0;justify-content:start}}@media(min-width:700px){nav .wrap .menu{display:none}}
 nav .brand,.tabs a{white-space:nowrap}
 </style>
 <nav aria-label="Site"><div class="wrap">
 <a class="brand" href="#about">Alexandra Salomé Endara</a>
-<div class="tabs"><a href="#about">About</a><a href="#approach">Experience</a><a class="t-out" href="#outside">Outside work</a>
-<button class="menu" id="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Open the list of sections"><span></span><span></span><span></span></button></div>
+<div class="tabs"><a href="#about">About</a><a href="#approach">Experience</a><a class="t-out" href="#outside">Outside work</a></div>
+<button class="menu" id="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Open the list of sections"><span></span><span></span><span></span></button>
 <div class="drop" id="menu" hidden>
 <a href="#where">Where the work has taken place</a><a href="#cases">Case studies</a><a href="#contact">Contact</a><a href="#approach">Experience</a><a class="m-out" href="#outside">Outside work</a>
 </div>
@@ -821,7 +822,7 @@ const route = () => {
   const h = location.hash.slice(1);
   const which = h === 'approach' ? 'approach' : h === 'outside' ? 'outside' : h.startsWith('case-') ? 'casepage' : null;
   home.hidden = !!which;
-  for (const k in pages) { pages[k].hidden = k !== which; if (tabs[k]) tabs[k].classList.toggle('on', k === which); }
+  for (const k in pages) { pages[k].hidden = k !== which; if (tabs[k]) tabs[k].classList.toggle('on', k === which); } document.querySelector('.tabs a[href="#about"]').classList.toggle('on', !which || which === 'casepage');
   if (which === 'casepage') document.querySelectorAll('#casepage .case').forEach(c => { const on = c.id === h; c.hidden = !on; const d = c.querySelector('details'); if (d) d.open = on; });
   const el = which || !h || h === 'about' ? null : document.getElementById(h);
   const go = () => {
