@@ -33,12 +33,14 @@ a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--maroon)}a:focu
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav{padding:0 max(5vw,16px)}nav .wrap{display:flex;align-items:center;gap:20px;padding:8px 0;position:relative}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:8px 0;position:relative}nav{padding:0 max(5vw,16px)}
 nav .brand{font-family:Archivo,sans-serif;font-stretch:108%;font-size:19px;font-weight:700;margin-right:auto;color:var(--ink);text-decoration:none}
 nav .brand:hover{color:var(--link)}
 .tabs{display:flex;align-items:center;gap:22px;margin-left:auto}
 .tabs a{color:var(--ink);text-decoration:none;font-size:15.5px;padding:10px 0}
 .tabs a:hover,.tabs a.on{color:var(--link)}
+.tabs a{font-weight:500;position:relative}nav .tabs{background:none;border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}nav .tabs a{padding:7px 14px;border-radius:999px;color:var(--ink);line-height:1.2}nav .tabs a:hover{background:color-mix(in srgb,var(--card) 50%,transparent);color:var(--ink)}nav .tabs a.on,nav .tabs a.on:hover{background:light-dark(var(--card),#4a413b);color:var(--ink);box-shadow:0 0 0 1px var(--line)}@media(max-width:860px){nav .wrap .tabs{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,auto);justify-content:space-between;margin:6px 0 8px}nav .wrap .tabs a{grid-row:auto;padding:8px 10px;text-align:center;justify-self:stretch}}@media(min-width:700px) and (max-width:860px){nav .wrap{grid-template-columns:auto auto;justify-content:space-between;padding:8px 0}nav .wrap .brand{grid-column:1;grid-row:1}nav .wrap .tabs{grid-column:2;grid-row:1;justify-self:end;margin:0;justify-content:start}}
+@media(min-width:700px){nav .wrap .menu{display:none}}
 .menu{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);display:grid;place-content:center;gap:5px;cursor:pointer}
 .menu span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px}
 .menu:focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -51,15 +53,14 @@ nav .brand:hover{color:var(--link)}
 @media(max-width:860px){nav .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:0 10px;padding:6px 0 2px}nav .brand{grid-column:1/4;grid-row:1;margin:0}.tabs{display:contents}.menu{grid-column:4;grid-row:1;justify-self:end}.tabs a{grid-row:2;padding:9px 0 10px}.tabs a:last-of-type{justify-self:end}}
 @media(max-width:420px){nav .brand{font-size:16px}.tabs a{font-size:14px}}
 @media(max-width:340px){nav .brand{font-size:15px}.tabs a{font-size:13px}}
-nav .tabs{background:none;border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}nav .tabs a{padding:7px 14px;border-radius:999px;color:var(--ink);line-height:1.2;font-weight:500}nav .tabs a:hover{background:color-mix(in srgb,var(--card) 50%,transparent);color:var(--ink)}nav .tabs a.on,nav .tabs a.on:hover{background:light-dark(var(--card),#4a413b);color:var(--ink);box-shadow:0 0 0 1px var(--line)}@media(max-width:860px){nav .wrap .tabs{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,auto);justify-content:space-between;margin:6px 0 8px}nav .wrap .tabs a{grid-row:auto;padding:8px 10px;text-align:center;justify-self:stretch}}@media(min-width:700px) and (max-width:860px){nav .wrap{grid-template-columns:auto auto;justify-content:space-between;padding:8px 0}nav .wrap .brand{grid-column:1;grid-row:1}nav .wrap .tabs{grid-column:2;grid-row:1;justify-self:end;margin:0;justify-content:start}}@media(min-width:700px){nav .wrap .menu{display:none}}
 nav .brand,.tabs a{white-space:nowrap}
 </style>
 <nav aria-label="Site"><div class="wrap">
 <a class="brand" href="#about">Alexandra Salomé Endara</a>
-<div class="tabs"><a href="#about">About</a><a href="#approach">Experience</a><a class="t-out" href="#outside">Outside work</a></div>
+<div class="tabs"><a href="#about">About</a><a href="#approach">Experience</a><a href="#directing-ai">Directing AI</a><a class="t-out" href="#outside">Outside work</a></div>
 <button class="menu" id="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Open the list of sections"><span></span><span></span><span></span></button>
 <div class="drop" id="menu" hidden>
-<a href="#where">Where the work has taken place</a><a href="#cases">Case studies</a><a href="#contact">Contact</a><a href="#approach">Experience</a><a class="m-out" href="#outside">Outside work</a>
+<a href="#where">Where the work has taken place</a><a href="#cases">Case studies</a><a href="#contact">Contact</a><a href="#approach">Experience</a><a href="#directing-ai">Directing AI</a><a class="m-out" href="#outside">Outside work</a>
 </div>
 </div></nav>
 
@@ -94,6 +95,7 @@ nav .brand,.tabs a{white-space:nowrap}
 <p class="pronouns">she/her/<span lang="es">ella</span></p>
 <p class="role">Program and operations lead</p>
 <p>I build and implement lasting systems, processes, and operations alongside teams, partners, and communities.</p>
+<p class="toai"><a href="#directing-ai">See how I direct AI tools</a></p>
 </div>
 </div>
 <div class="wrap numsrow">
@@ -246,7 +248,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 
 
 <style>
-.timeline{display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:28px}
+.timeline{display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:28px}#community .timeline{margin:0 0 8px;border-top:0}#community .timeline>div:last-child{border-bottom:0}#community .cplace{display:none;font-style:normal}@media(max-width:600px){#community .cplace{display:inline}#community .cpl2{display:none}#community .timeline>div{padding:8px 0}}
 .timeline div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .timeline span{color:var(--soft);font-size:15px;white-space:nowrap}
 .timeline p{margin:0}.timeline small{display:block;color:var(--soft);font-size:15px;margin-top:2px}
@@ -267,11 +269,11 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 .rec{font-size:14.5px;padding-left:1.1em}.rec li{margin-bottom:.4em}
 .funder{margin-top:30px}.funder p{max-width:75ch}
 #beyond{margin-top:0}
-@media(min-width:761px){#work .timeline div,#beyond .timeline div{grid-template-columns:11em minmax(0,1fr)}}
-#work .timeline div,#beyond .timeline div{padding:10px 0}
-#work .timeline p,#beyond .timeline p{font-size:15.5px;line-height:1.6}
-#work .timeline span,#beyond .timeline span,#work .timeline small,#beyond .timeline small{font-size:15.5px;line-height:1.6}
-@media(max-width:600px){#work .timeline span,#beyond .timeline span,#work .timeline small,#beyond .timeline small{font-size:14.5px}}
+@media(min-width:761px){#work .timeline div,#beyond .timeline div,#community .timeline div{grid-template-columns:11em minmax(0,1fr)}}
+#work .timeline div,#beyond .timeline div,#community .timeline div{padding:10px 0}
+#work .timeline p,#beyond .timeline p,#community .timeline p{font-size:15.5px;line-height:1.6}
+#work .timeline span,#beyond .timeline span,#work .timeline small,#beyond .timeline small,#community .timeline span,#community .timeline small{font-size:15.5px;line-height:1.6}
+@media(max-width:600px){#work .timeline span,#beyond .timeline span,#work .timeline small,#beyond .timeline small,#community .timeline span,#community .timeline small{font-size:14.5px}}
 @media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}.timeline div{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 .cases{grid-template-columns:minmax(0,1fr)!important}
@@ -372,6 +374,8 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 #ai .aicase h4{font-size:17px;font-family:Archivo,sans-serif;font-stretch:100%;font-weight:600;color:var(--soft);margin:0 0 6px}
 #ai .aicase p{font-size:15.5px;line-height:1.6;margin:0}
 #ai .aicase p+p{margin-top:10px}
+#directing-ai .aicase2{margin-top:22px}#ai .aicase .aimeta{font-size:13.5px;color:var(--soft);margin:0 0 4px}#directing-ai #ai{max-width:72ch}#directing-ai #ai .aione>p{font-size:17px;line-height:1.6}
+.hero p.toai{margin-top:-4px}.hero p.toai a{font-weight:500}
 
 #ai .ex details{background:var(--bg)}
 @media(max-width:760px){.eng li{grid-template-columns:minmax(0,1fr);gap:2px}.ex{grid-template-columns:minmax(0,1fr)}}
@@ -612,6 +616,15 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 #outside .open .close{float:right;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;font-size:14px;cursor:pointer;margin-left:10px}
 
 </style>
+<article class="band apage" id="directing-ai" hidden><div class="wrap">
+<h1>Directing AI</h1>
+<div id="ai"><div class="aione">
+<p>When I direct AI tools, I keep in mind who the product is for, and the tools’ strengths and limitations. When I have an idea that depends on the tools, I check it with them first. Testing matters even more with AI, because its output can be technically correct and still answer the wrong question.</p>
+<div class="aicase"><p class="aimeta">Pro bono · People’s Law Firm, Guatemala · 2026 to now</p><h4>Bilingual working document framework</h4><p>For a community-focused organization in Guatemala, I led a pro bono review of its website, with recommendations for each page. The website is how funders learn about the organization’s work with communities, and part of how that work stays funded. The organization’s team speaks Achi and Spanish, and the web developer I brought in from my network speaks English and Russian, so the review had to work in Spanish and English.</p><p>So I designed a framework: both full versions in one document, Spanish first and color-coded, so the team and the developer can each comment in their own language. Mirroring each comment in the other language was my idea, and I asked the tools whether it would work and how to set it up. They produced the two language versions and kept the comments and tracked changes the same in both, round after round. The framework depends on a bilingual project lead, my role here, who directs the tools, checks the translation, and decides terminology and tone.</p><p>Everyone works from the same document, without the team depending on anyone else for access to its own project.</p></div>
+</div></div>
+<p class="caseend pageend"><a class="nextcase" href="#outside">Next: Outside work</a></p>
+</div></article>
+
 <article class="band apage" id="outside" hidden><div class="wrap">
 <h1>Outside work</h1>
 <p>When I visit family in Ecuador, hiking is one of my favorite things to do.</p>
@@ -706,11 +719,17 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 </ul>
 <p class="more"><a href="https://www.linkedin.com/in/alexandraendara/details/experience/">See this work on LinkedIn</a></p>
 </details>
-<details class="fold"><summary>Directing AI</summary>
-<div id="ai"><div class="aione">
-<p>When I direct AI tools, I keep in mind who the product is for, and the tools’ strengths and limitations. When I have an idea that depends on the tools, I check it with them first. Testing matters even more with AI, because its output can be technically correct and still answer the wrong question.</p>
-<div class="aicase"><h4>Bilingual working document framework</h4><p>For a community-focused organization in Guatemala, I led a pro bono review of its website, with recommendations for each page. The website is how funders learn about the organization’s work with communities, and part of how that work stays funded. The organization’s team speaks Achi and Spanish, and the web developer I brought in from my network speaks English and Russian, so the review had to work in Spanish and English.</p><p>So I designed a framework: both full versions in one document, Spanish first and color-coded, so the team and the developer can each comment in their own language. Mirroring each comment in the other language was my idea, and I asked the tools whether it would work and how to set it up. They produced the two language versions and kept the comments and tracked changes the same in both, round after round. The framework depends on a bilingual project lead, my role here, who directs the tools, checks the translation, and decides terminology and tone.</p><p>Everyone works from the same document, without the team depending on anyone else for access to its own project.</p></div>
-</div></div>
+<details class="fold" id="community"><summary>Community experience</summary>
+<div class="timeline">
+<div><span>2025 to now<em class="cplace"> · Remote</em></span><p>Committee member, Latin America and the Caribbean, Global Defenders Collective<small class="cpl2">Remote</small></p></div>
+<div><span>2016 to 2021<em class="cplace"> · Remote</em></span><p>Undergraduate student mentor, University of California, Los Angeles (UCLA)<small class="cpl2">Remote</small></p></div>
+<div><span>2019<em class="cplace"> · Los Angeles</em></span><p>Presenter, Career Paths in International Development, Partners of the Americas and the U.S. Department of State<small class="cpl2">Los Angeles</small></p></div>
+<div><span>2018 to 2019<em class="cplace"> · Irvine</em></span><p>Project evaluator and advisor, Wayfinder Business Incubator, UC Irvine Beall Applied Innovation<small class="cpl2">Irvine</small></p></div>
+<div><span>2018<em class="cplace"> · Los Angeles</em></span><p>Panelist, UCLA International Institute alumni career panel<small class="cpl2">Los Angeles</small></p></div>
+<div><span>2014 to 2017<em class="cplace"> · Washington, DC</em></span><p>Teacher fellow, advanced Spanish, Global Language Network<small class="cpl2">Washington, DC</small></p></div>
+<div><span>2011 to 2013<em class="cplace"> · Washington, DC</em></span><p>Community volunteer, Colombia Human Rights Committee<small class="cpl2">Washington, DC</small></p></div>
+<div><span>2011<em class="cplace"> · Washington, DC</em></span><p>Regional intern, Western Hemisphere Directorate, Refugees International<small class="cpl2">Washington, DC</small></p></div>
+</div>
 </details>
 <details class="fold"><summary>Qualities</summary>
 <ul class="chips qualities"><li>Listening as a starting point</li><li>Structured, and flexible when plans change</li><li>Empathic leadership</li><li>Working from a multicultural perspective</li><li>Always learning</li><li>Compassion</li></ul>
@@ -719,7 +738,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <ul class="chips practices"><li>Building trust and supporting teams across disciplines</li><li>Coordination across teams</li><li>Multi-stakeholder facilitation</li><li>Hiring, onboarding, and supervision</li><li>Program design and implementation</li><li>Monitoring, evaluation, and learning</li><li>Evaluating proposals, grantees, and grant portfolios</li><li>Operational systems and procedures</li><li>Quality control and reporting</li><li>Budgets and grant compliance</li><li>Forecasting and financial oversight</li></ul>
 </details>
 </div>
-<p class="caseend pageend"><a class="nextcase" href="#outside">Next: Outside work</a></p>
+<p class="caseend pageend"><a class="nextcase" href="#directing-ai">Next: Directing AI</a></p>
 </div></article>
 
 <style>
@@ -809,8 +828,8 @@ Object.keys(notes).sort((a, b) => notes[a][0].localeCompare(notes[b][0])).forEac
 <script>
 {
 const home = document.getElementById('home');
-const pages = { approach: document.getElementById('approach'), casepage: document.getElementById('casepage'), outside: document.getElementById('outside') };
-const tabs = { approach: document.querySelector('.tabs a[href="#approach"]'), outside: document.querySelector('.tabs a[href="#outside"]') };
+const pages = { approach: document.getElementById('approach'), casepage: document.getElementById('casepage'), aipage: document.getElementById('directing-ai'), outside: document.getElementById('outside') };
+const tabs = { approach: document.querySelector('.tabs a[href="#approach"]'), outside: document.querySelector('.tabs a[href="#outside"]'), aipage: document.querySelector('.tabs a[href="#directing-ai"]') };
 const btn = document.getElementById('menubtn'), menu = document.getElementById('menu');
 const closeMenu = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
 btn.addEventListener('click', e => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) menu.querySelector('a').focus(); });
@@ -819,7 +838,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidd
 menu.addEventListener('click', e => { if (e.target.tagName === 'A') closeMenu(); });
 const route = () => {
   const h = location.hash.slice(1);
-  const which = h === 'approach' ? 'approach' : h === 'outside' ? 'outside' : h.startsWith('case-') ? 'casepage' : null;
+  const which = h === 'approach' ? 'approach' : h === 'outside' ? 'outside' : h === 'directing-ai' ? 'aipage' : h.startsWith('case-') ? 'casepage' : null;
   home.hidden = !!which;
   for (const k in pages) { pages[k].hidden = k !== which; if (tabs[k]) tabs[k].classList.toggle('on', k === which); } document.querySelector('.tabs a[href="#about"]').classList.toggle('on', !which || which === 'casepage');
   if (which === 'casepage') document.querySelectorAll('#casepage .case').forEach(c => { const on = c.id === h; c.hidden = !on; const d = c.querySelector('details'); if (d) d.open = on; });
