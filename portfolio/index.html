@@ -56,7 +56,7 @@ nav .brand:hover{color:var(--link)}
 nav .brand,.tabs a{white-space:nowrap}
 </style>
 <nav aria-label="Site"><div class="wrap">
-<a class="brand" href="#about">Alexandra Salomé Endara</a>
+<a class="brand" href="./">Alexandra Salomé Endara</a>
 <div class="tabs"><a href="#about">About</a><a href="#approach">Experience</a><a href="#directing-ai">Directing AI</a><a class="t-out" href="#outside">Outside work</a></div>
 <button class="menu" id="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Open the list of sections"><span></span><span></span><span></span></button>
 <div class="drop" id="menu" hidden>
@@ -854,6 +854,8 @@ const route = () => {
   setTimeout(go, 250);
 };
 window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
+document.addEventListener('click', e => { const a = e.target.closest('a.brand'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (location.hash) { try { history.pushState(null, '', location.pathname + location.search); } catch (_) { location.hash = 'about'; return; } } route(); });
 document.addEventListener('click',e=>{const a=e.target.closest('a.toprobono');if(!a)return;e.preventDefault();const d=document.getElementById('probono');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});d.querySelector('summary').focus({preventScroll:true});});
 document.addEventListener('click',e=>{const a=e.target.closest('a.tohow');if(!a)return;e.preventDefault();const h=document.getElementById('howiwork');h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});h.setAttribute('tabindex','-1');h.focus({preventScroll:true});});
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
