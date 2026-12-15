@@ -113,7 +113,7 @@ nav .brand,.tabs a{white-space:nowrap}
 <div class="nowcard" id="now">
 <h3>My current work</h3>
 <p><b>Juridia Global Rule of Law Foundation</b>, founding member and Management and Operations Lead (pro bono), 2025 to now.</p>
-<a class="r" href="#approach">See my experience</a>
+<a class="r toprobono" href="#approach">See my experience</a>
 </div>
 </div>
 </header>
@@ -269,6 +269,14 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 .rec{font-size:14.5px;padding-left:1.1em}.rec li{margin-bottom:.4em}
 .funder{margin-top:30px}.funder p{max-width:75ch}
 #beyond{margin-top:0}
+#work .timeline .tx{font-size:15.5px;line-height:1.6;display:block;padding:0;border:0}
+#work .timeline .tx>div{display:block;padding:0;border:0}
+#work .timeline .tocase{display:block;margin-top:6px;color:var(--link);font-weight:500;text-underline-offset:3px}
+#work .timeline .pres{margin-top:12px;padding:0;border:0;display:block}
+#work .timeline .pres em{display:block;font-style:normal;color:var(--soft);font-size:14px;letter-spacing:.02em;margin-bottom:2px}
+#work .timeline .pres p{margin:4px 0 0;color:var(--soft);font-size:15px;line-height:1.55}
+#work .timeline .pres p span{color:var(--soft);white-space:normal;font-size:inherit}
+
 @media(min-width:761px){#work .timeline div,#beyond .timeline div,#community .timeline div{grid-template-columns:11em minmax(0,1fr)}}
 #work .timeline div,#beyond .timeline div,#community .timeline div{padding:10px 0}
 #work .timeline p,#beyond .timeline p,#community .timeline p{font-size:15.5px;line-height:1.6}
@@ -695,20 +703,13 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <h2>Professional history</h2>
 <div class="timeline">
 <div><span>2021 to now</span><p>AE Social Impact Programs. Senior Program Advisor, <a href="#probono" class="toprobono">pro bono advisory work</a>.</p></div>
-<div><span>2022 to 2025</span><p>American Bar Association, Center for Human Rights. Senior Program Officer.<small>Promoted from Program Officer in my first year.</small></p></div>
-<div><span>2019 to 2021</span><p>University of Southern California. Program Manager, Institute on Inequalities in Global Health.<small>Interim program manager, Master of Public Health online program.</small></p></div>
-<div><span>2012 to 2018</span><p>World Bank Group. Program Implementation and Stakeholder Engagement Consultant.<small>Concurrent assignments across four departments.</small></p></div>
+<div><span>2022 to 2025</span><div class="tx">American Bar Association, Center for Human Rights. Senior Program Officer.<small>Promoted from Program Officer in my first year.</small><a class="tocase" href="#case-aba">Case study: Growing two State Department programs</a><div class="pres"><em>Conferences</em><p><span>2024, Oaxaca.</span> Opened a panel presenting a due process analysis of the criminalization of a Mexican Indigenous forest defender.</p><p><span>2024, New York, NY.</span> Represented the Center at the 23rd session of the United Nations Permanent Forum on Indigenous Issues.</p></div></div></div>
+<div><span>2019 to 2021</span><div class="tx">University of Southern California. Program Manager, Institute on Inequalities in Global Health.<small>Interim program manager, Master of Public Health online program.</small><a class="tocase" href="#case-usc">Case study: Building the procedures a new institute needed</a><div class="pres"><em>Conferences</em><p><span>2019, Mexico City.</span> Presented monitoring tools and social return on investment to the Rio Arronte Foundation and its grantees.</p></div></div></div>
+<div><span>2012 to 2018</span><div class="tx">World Bank Group. Program Implementation and Stakeholder Engagement Consultant.<small>Concurrent assignments across four departments.</small><a class="tocase" href="#case-course">Case study: Building and adapting a course for social entrepreneurs</a><a class="tocase" href="#case-bolivia">Case study: Designing citizen feedback with implementers and communities</a><div class="pres"><em>Conferences</em><p><span>2014, New York, NY.</span> Presented digital tools for community feedback at the GIS for a Sustainable World conference.</p></div></div></div>
 <div><span>2015 to 2016</span><p>Bernard van Leer Foundation (Netherlands-based). Country Portfolio Analyst.<small>Short-term consultancy.</small></p></div>
 </div>
 </div>
-<div class="xsec" id="beyond">
-<h2>Representing the work</h2>
-<div class="timeline">
-<div><span>2024, Oaxaca</span><p>Opened a panel presenting a due process analysis of the criminalization of a Mexican Indigenous forest defender. Representing the ABA Center for Human Rights.</p></div>
-<div><span>2024, New York, NY</span><p>Attended the 23rd session of the United Nations Permanent Forum on Indigenous Issues, shared how our legal defense partners work with Indigenous and Garífuna communities defending land and territory, and reported back on the sessions. Representing the ABA Center for Human Rights.</p></div>
-<div><span>2019, Mexico City</span><p>Presented monitoring tools and social return on investment to the Rio Arronte Foundation and its grantees. Representing the USC Institute on Inequalities in Global Health.</p></div>
-<div><span>2014, New York, NY</span><p>Presented digital tools for community feedback at the GIS for a Sustainable World conference. Representing the World Bank.</p></div>
-</div>
+
 </div>
 <div class="folds">
 <details class="fold" id="probono"><summary>Pro bono and advisory work</summary>
@@ -856,8 +857,14 @@ const route = () => {
 };
 window.addEventListener('hashchange', route);
 window.addEventListener('popstate', route);
+let caseFrom=null;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#case-"]');if(!a)return;if(a.classList.contains('tocase'))caseFrom=a.closest('#work .timeline>div');else if(!a.closest('#casepage'))caseFrom=null;});
+document.addEventListener('click',e=>{const a=e.target.closest('#casepage a.back, #casepage p.end a');if(!a||!caseFrom)return;e.preventDefault();const t=caseFrom;location.hash='approach';const g=()=>{const n=document.querySelector('nav').getBoundingClientRect().height;scrollTo({top:t.getBoundingClientRect().top+scrollY-n-10,behavior:'instant'});};setTimeout(g,320);setTimeout(g,700);});
+const syncBack=()=>{document.querySelectorAll('#casepage a.back, #casepage p.end a').forEach(a=>{a.textContent=caseFrom?'← Back to Experience':'← Back to case studies';});};
+window.addEventListener('hashchange',syncBack);document.addEventListener('click',()=>setTimeout(syncBack,0));
+
 document.addEventListener('click', e => { const a = e.target.closest('a.brand, a[href="#about"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (location.hash) { try { history.pushState(null, '', location.pathname + location.search); } catch (_) { location.hash = 'about'; return; } } route(); });
-document.addEventListener('click',e=>{const a=e.target.closest('a.toprobono');if(!a)return;e.preventDefault();const d=document.getElementById('probono');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});d.querySelector('summary').focus({preventScroll:true});});
+document.addEventListener('click',e=>{const a=e.target.closest('a.toprobono');if(!a)return;e.preventDefault();const d=document.getElementById('probono');d.open=true;if(location.hash!=='#approach'){location.hash='approach';const g=()=>{const n=document.querySelector('nav').getBoundingClientRect().height;scrollTo({top:d.getBoundingClientRect().top+scrollY-n-10,behavior:'instant'});};setTimeout(g,320);setTimeout(g,700);return;}d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});d.querySelector('summary').focus({preventScroll:true});});
 document.addEventListener('click',e=>{const a=e.target.closest('a.tohow');if(!a)return;e.preventDefault();const h=document.getElementById('howiwork');h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});h.setAttribute('tabindex','-1');h.focus({preventScroll:true});});
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
 
