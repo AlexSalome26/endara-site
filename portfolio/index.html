@@ -23,7 +23,9 @@ h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:650;font-stretch:1
 h2{font-size:clamp(23px,2.1vw,30px);margin-bottom:.5em}h3{font-size:21px}
 a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--maroon)}a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 .fig path:focus{outline:none}.fig path.m:focus-visible{opacity:1;stroke:var(--ink);stroke-width:1.2}
-.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+header#about.band{padding-top:clamp(20px,3vw,40px)}
+nav .brand{transition:opacity .25s ease,visibility .25s}body.atname nav .brand{opacity:0;visibility:hidden}.wrap{max-width:1180px;margin:0 auto}
 .band.woven::before,.band.woven::after{content:"";position:absolute;left:0;right:0;height:16px;pointer-events:none;background:linear-gradient(var(--brown),var(--brown)) 0 0/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--maroon) 0 6px,transparent 6px 10px) 0 6px/100% 2px no-repeat,linear-gradient(var(--thread),var(--thread)) 0 9.5px/100% 1.5px no-repeat,linear-gradient(var(--brown),var(--brown)) 0 13px/100% 3px no-repeat}.band.woven::before{top:0}.band.woven::after{bottom:0}
 .lede{color:var(--soft);max-width:64ch;margin:0 0 1.4em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -855,6 +857,8 @@ const route = () => {
 };
 window.addEventListener('hashchange', route);
 window.addEventListener('popstate', route);
+(()=>{const h=document.querySelector('#about h1');if(!h||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>{for(const e of es)document.body.classList.toggle('atname',e.isIntersecting);},{rootMargin:'-70px 0px 0px 0px'});io.observe(h);})();
+
 let caseFrom=null;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#case-"]');if(!a)return;if(a.classList.contains('tocase'))caseFrom=a.closest('#work .timeline>div');else if(!a.closest('#casepage'))caseFrom=null;});
 document.addEventListener('click',e=>{const a=e.target.closest('#casepage a.back, #casepage p.end a');if(!a||!caseFrom)return;e.preventDefault();const t=caseFrom;location.hash='approach';const g=()=>{const n=document.querySelector('nav').getBoundingClientRect().height;scrollTo({top:t.getBoundingClientRect().top+scrollY-n-10,behavior:'instant'});};setTimeout(g,320);setTimeout(g,700);});
