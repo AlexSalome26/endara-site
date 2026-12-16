@@ -679,16 +679,16 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 #casepage .case{margin-top:8px}
 #approach h1{margin-bottom:.7em}
 #approach .hbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px}
-#approach .hbox h2{font-size:17px;font-family:Archivo,sans-serif;font-stretch:100%;font-weight:600;color:var(--soft);margin:0 0 6px}
-#approach .hbox .hsum{font-size:15.5px;line-height:1.6;margin:0 0 8px;max-width:none}
+#approach .xsec.hbox h2{font-size:17px;font-family:Archivo,sans-serif;font-stretch:100%;font-weight:600;color:var(--soft);margin:0 0 6px}
+#approach .hbox .hsum{font-size:16.5px;line-height:1.6;margin:0 0 8px;max-width:72ch}
 #approach .hbox .hfull{font-size:14px;margin:0}
 #approach .xsec{margin:0 0 clamp(30px,4vw,44px)}
 #approach .xsec h2{margin:0 0 .5em}
 #approach .folds{border-top:1px solid var(--line)}
-#approach details.fold{border-bottom:1px solid var(--line)}
+#approach details.fold>summary .fh{display:inline;font:inherit;margin:0;color:inherit}#approach .hbox .bfolds{margin-top:12px;border-top:1px solid var(--line)}#approach .hbox details.bfold{border-bottom:0}#approach .hbox details.bfold+details.bfold{border-top:1px solid var(--line)}#approach .hbox details.bfold>summary{font-size:15px;font-stretch:100%;padding:10px 0 6px;color:var(--soft)}#approach .hbox details.bfold>summary::before{width:8px;margin-right:10px}#approach .hbox details.bfold>:not(summary){margin:2px 0 4px}#approach .hbox .capt{font-size:15px;font-family:Archivo,sans-serif;font-stretch:100%;font-weight:600;color:var(--soft);margin:12px 0 8px}#approach .caplist{display:grid;grid-template-columns:repeat(2,max-content);grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:7px 56px;margin:4px 0 12px;padding-left:18px;list-style:none}#approach .caplist li{font-size:14.5px;line-height:1.45;margin:0;padding:0}@media(max-width:780px){#approach .caplist{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}#approach details.fold{border-bottom:1px solid var(--line)}
 #approach details.fold>summary{list-style:none;cursor:pointer;font-family:Archivo,sans-serif;font-stretch:108%;font-weight:600;font-size:19px;padding:14px 0;color:var(--ink)}
 #approach details.fold>summary::-webkit-details-marker{display:none}
-#approach details.fold>summary::before{content:"▸";display:inline-block;margin-right:10px;color:var(--acc);transition:transform .15s}
+#approach details.fold>summary::before{content:"▸";content:"▸"/"";display:inline-block;margin-right:10px;color:var(--acc);transition:transform .15s}
 #approach details.fold[open]>summary::before{transform:rotate(90deg)}
 #approach #probono{scroll-margin-top:110px}
 #approach details.fold>:not(summary){margin-bottom:18px}
@@ -697,7 +697,10 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <h1>Experience</h1>
 <div class="xsec hbox" id="howiwork"><h2>How I work</h2>
 <p class="hsum">In every role, I start by asking the teams, partners, and communities involved what is working and what is not, and I come back to them as circumstances shift. I have built a practice around those conversations, grounded in cognitive empathy and diagnostic analysis: seeing a situation as others experience it, then testing that view against the conditions at hand. What I learn shapes systems and processes that stay in use and change with the work.</p>
-<p class="hfull">A personal reflection on this practice is available on request.</p></div>
+<p class="hfull">A personal reflection on this practice is available on request.</p>
+<div class="bfolds"><details class="fold bfold" open><summary><h3 class="fh">Capabilities</h3></summary>
+<ul class="caplist"><li>Program design and implementation</li><li>Monitoring, evaluation, and learning</li><li>Proposal and grantee evaluation</li><li>Budgets and grant compliance</li><li>Forecasting and financial oversight</li><li>Operational systems and procedures</li><li>Quality control and reporting</li><li>Hiring, onboarding, and supervision</li><li>Trust-building and team support across disciplines</li><li>Coordination across teams</li><li>Multi-stakeholder facilitation</li></ul>
+</details></div></div>
 <div class="xsec" id="work">
 <h2>Professional history</h2>
 <div class="timeline">
@@ -709,7 +712,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 </div>
 </div>
 <div class="folds">
-<details class="fold" id="probono"><summary>Pro bono and advisory work</summary>
+<details class="fold" id="probono"><summary><h2 class="fh">Pro bono and advisory work</h2></summary>
 <p class="lede">Through AE Social Impact Programs, my pro bono advisory work since 2021, I have worked remotely with organizations in Bolivia, Guatemala, Kenya, and the United States.</p>
 <ul class="eng">
 <li><div><b><a href="https://www.juridia.org/">Juridia Global Rule of Law Foundation</a></b><span>Founding member · Management and Operations Lead · 2025 to now</span></div><div>Setting up operations for a new rule of law foundation, with directors in the United States and abroad.</div></li>
@@ -720,7 +723,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 </ul>
 <p class="more"><a href="https://www.linkedin.com/in/alexandraendara/details/experience/">See this work on LinkedIn</a></p>
 </details>
-<details class="fold" id="community"><summary>Community engagement</summary>
+<details class="fold" id="community"><summary><h2 class="fh">Community engagement</h2></summary>
 <div class="timeline">
 <div><span>2025 to now<em class="cplace"> · Remote</em></span><p>Committee member, Latin America and the Caribbean, Global Defenders Collective<small class="cpl2">Remote</small></p></div>
 <div><span>2016 to 2021<em class="cplace"> · Remote</em></span><p>Undergraduate student mentor, University of California, Los Angeles (UCLA)<small class="cpl2">Remote</small></p></div>
@@ -732,12 +735,8 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <div><span>2011<em class="cplace"> · Washington, DC</em></span><p>Regional intern, Western Hemisphere Directorate, Refugees International<small class="cpl2">Washington, DC</small></p></div>
 </div>
 </details>
-<details class="fold"><summary>Qualities</summary>
-<ul class="chips qualities"><li>Listening as a starting point</li><li>Structured, and flexible when plans change</li><li>Empathic leadership</li><li>Working from a multicultural perspective</li><li>Always learning</li><li>Compassion</li></ul>
-</details>
-<details class="fold"><summary>Capabilities</summary>
-<ul class="chips practices"><li>Building trust and supporting teams across disciplines</li><li>Coordination across teams</li><li>Multi-stakeholder facilitation</li><li>Hiring, onboarding, and supervision</li><li>Program design and implementation</li><li>Monitoring, evaluation, and learning</li><li>Evaluating proposals, grantees, and grant portfolios</li><li>Operational systems and procedures</li><li>Quality control and reporting</li><li>Budgets and grant compliance</li><li>Forecasting and financial oversight</li></ul>
-</details>
+
+
 </div>
 <p class="caseend pageend"><a class="nextcase" href="#directing-ai">Next: Directing AI</a></p>
 </div></article>
