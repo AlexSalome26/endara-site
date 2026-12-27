@@ -375,7 +375,7 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 
 #ai .aione>p{margin:0 0 16px}
 #ai .aicase{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px}#ai .aicase+.aicase{margin-top:16px}
-#ai .aicase .aidek{font-size:17px;line-height:1.5;color:var(--soft);margin:0 0 14px}#directing-ai .aitoggle{font:inherit;font-size:15px;font-weight:500;color:var(--link);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;margin:2px 0 4px}#directing-ai .aitoggle:hover{background:var(--bg)}#directing-ai .aibody{margin-top:14px}#directing-ai .aimore{font-style:italic;color:var(--soft);font-size:15px;margin:14px 0 0}#directing-ai #ai .aicase p{font-size:16.5px;line-height:1.6}#directing-ai #ai .aicase .aimeta{font-size:14.5px;line-height:1.6;margin:0 0 4px}#directing-ai #ai .aicase .aidek{font-size:15px;line-height:1.6;color:var(--soft);margin:2px 0 14px}#directing-ai #ai .aicase h4{font-weight:650;line-height:1.1}#ai .aicase h4{font-size:21px;font-family:Archivo,sans-serif;font-stretch:108%;font-weight:600;color:var(--ink);margin:2px 0 10px;line-height:1.25}
+#ai .aicase .aidek{font-size:17px;line-height:1.5;color:var(--soft);margin:0 0 14px}#directing-ai .aitoggle{font:inherit;font-size:15px;font-weight:500;color:var(--link);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;margin:2px 0 4px}#directing-ai .aitoggle:hover{background:var(--bg)}#directing-ai .aibody{margin-top:14px}#directing-ai .aimore{font-style:italic;color:var(--soft);font-size:15px;margin:14px 0 0}#ai .aione>p.aimore{margin:16px 0 0}#directing-ai .aicase{scroll-margin-top:120px}#directing-ai .aiend{margin-top:6px}#directing-ai #ai .aicase p{font-size:16.5px;line-height:1.6}#directing-ai #ai .aicase .aimeta{font-size:14.5px;line-height:1.6;margin:0 0 4px}#directing-ai #ai .aicase .aidek{font-size:15px;line-height:1.6;color:var(--soft);margin:2px 0 14px}#directing-ai #ai .aicase h4{font-weight:650;line-height:1.1}#ai .aicase h4{font-size:21px;font-family:Archivo,sans-serif;font-stretch:108%;font-weight:600;color:var(--ink);margin:2px 0 10px;line-height:1.25}
 #ai .aicase p{font-size:15.5px;line-height:1.6;margin:0}
 #ai .aicase p+p{margin-top:10px}
 #directing-ai .aicase2{margin-top:22px}#ai .aicase .aimeta{font-size:13.5px;color:var(--soft);margin:0 0 4px}#directing-ai #ai{max-width:72ch}#directing-ai #ai .aione>p{font-size:17px;line-height:1.6}
@@ -635,10 +635,10 @@ details.list li{break-inside:avoid;margin-bottom:.6em}
 <article class="band apage" id="outside" hidden><div class="wrap">
 <h1>Outside work</h1>
 <p>When I visit family in Ecuador, hiking is one of my favorite things to do.</p>
-<figure class="wide"><img src="img/ilinizas.jpg" width="1520" height="856" loading="lazy" alt="A trail through páramo grasses on the slopes of the Ilinizas, looking down on a green valley under low clouds."><figcaption>On the way up the Ilinizas, Ecuador. Picture taken at 14,255 feet.</figcaption></figure>
+<figure class="wide"><img src="img/ilinizas.jpg" width="1520" height="856" loading="lazy" alt="A trail through páramo grasses on the slopes of the Ilinizas, looking down on a green valley under low clouds."><figcaption>On the way up the Ilinizas, the twin peaks of a volcano in the Ecuadorian Andes. Picture taken at 14,255 feet.</figcaption></figure>
 <div class="pair">
 <figure style="flex-grow:.75"><img src="img/cajas.jpg" width="1000" height="1333" loading="lazy" alt="Chuquiragua shrubs with orange flower heads in the páramo grasslands, below a rocky ridge under low clouds."><figcaption>Chuquiragua (<i lang="es">flor del andinista</i>, the Andean climber’s flower, known for its resilience) in the páramo of El Cajas National Park, Ecuador. Picture taken at 12,976 feet.</figcaption></figure>
-<figure style="flex-grow:.75"><img src="img/quilotoa.jpg?v=3" width="706" height="941" loading="lazy" alt="A páramo plant held up against the fog, with indigo flower buds, red-brown fruits, and soft gray-green leaves."><figcaption>At Quilotoa, Ecuador. It looks like a chocho flower (tarwi, or Andean lupin). I know it is not, but it reminds me how much I still have to learn.</figcaption></figure>
+<figure style="flex-grow:.75"><img src="img/quilotoa.jpg?v=3" width="706" height="941" loading="lazy" alt="A páramo plant held up against the fog, with indigo flower buds, red-brown fruits, and soft gray-green leaves."><figcaption>At Quilotoa, a volcanic crater lake in the Ecuadorian Andes. It looks like a chocho flower (tarwi, or Andean lupin). I know it is not, but it reminds me how much I still have to learn.</figcaption></figure>
 </div>
 <section class="reading" aria-labelledby="readingh">
 <h2 id="readingh">What I’m reading</h2>
@@ -923,8 +923,15 @@ SH.forEach(([k,name,note],si)=>{
 </script>
 <script>
 document.querySelectorAll('#directing-ai .aitoggle').forEach(function(b){
+  var id=b.getAttribute('aria-controls'), body=document.getElementById(id);
+  var end=document.createElement('button');
+  end.type='button'; end.className='aitoggle aiend'; end.textContent='Show less'; end.setAttribute('aria-controls',id);
+  end.addEventListener('click',function(){
+    b.click(); b.closest('.aicase').scrollIntoView({block:'start'}); b.focus({preventScroll:true});
+  });
+  body.append(end);
   b.addEventListener('click',function(){
-    var body=document.getElementById(b.getAttribute('aria-controls')), open=b.getAttribute('aria-expanded')==='true';
+    var open=b.getAttribute('aria-expanded')==='true';
     body.hidden=open; b.setAttribute('aria-expanded',String(!open)); b.textContent=open?'Read the full case':'Show less';
   });
 });
